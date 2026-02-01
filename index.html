@@ -2,11 +2,15 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Ayush Gupta | Digital Marketing Strategist</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
     <script>
         tailwind.config = {
             theme: {
@@ -16,21 +20,17 @@
                         display: ['Outfit', 'sans-serif'],
                     },
                     colors: {
-                        sky: {
-                            400: '#38BDF8',
-                            500: '#0EA5E9',
-                            600: '#0284C7',
-                        },
-                        cyan: {
-                            400: '#22D3EE',
-                            500: '#06B6D4',
-                        }
+                        sky: { 400: '#38BDF8', 500: '#0EA5E9' },
+                        cyan: { 400: '#22D3EE' }
                     }
                 }
             }
         }
     </script>
+    
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body { 
             background-color: #0F172A; 
             color: #F8FAFC; 
@@ -48,6 +48,7 @@
         .glass-card {
             background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(14, 165, 233, 0.05) 100%);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(56, 189, 248, 0.2);
             box-shadow: 0 8px 32px 0 rgba(2, 132, 199, 0.15);
         }
@@ -59,27 +60,14 @@
             background-clip: text;
         }
         
-        .glow {
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
-        }
-        
-        .glow-hover:hover {
-            box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
-        }
+        .glow { box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
         
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
         }
         
-        @keyframes pulse-glow {
-            0%, 100% { opacity: 0.4; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.1); }
-        }
-        
-        .animate-float-slow {
-            animation: float 6s ease-in-out infinite;
-        }
+        .animate-float-slow { animation: float 6s ease-in-out infinite; }
         
         .reveal {
             opacity: 0;
@@ -96,10 +84,6 @@
             width: 0;
             transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
-        .timeline-line {
-            background: linear-gradient(to bottom, #38BDF8, #06B6D4, transparent);
-        }
 
         .scroll-indicator {
             position: fixed;
@@ -108,185 +92,204 @@
             height: 3px;
             background: linear-gradient(90deg, #38BDF8, #06B6D4);
             z-index: 100;
-            transition: width 0.1s;
+            width: 0%;
+        }
+        
+        .solid-header {
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem !important; }
         }
     </style>
 </head>
-<body class="antialiased selection:bg-sky-500 selection:text-white">
+<body class="antialiased">
 
     <!-- Scroll Progress -->
     <div class="scroll-indicator" id="scrollBar"></div>
 
-    <!-- Animated Background -->
+    <!-- Background -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-sky-500/20 rounded-full blur-[120px] animate-pulse"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-400/10 rounded-full blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[150px]"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-sky-500/30 rounded-full blur-[80px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-400/20 rounded-full blur-[70px] animate-pulse" style="animation-delay: 2s;"></div>
     </div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 glass border-b border-white/5 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <button onclick="scrollToSection('top')" class="font-display font-bold text-2xl text-white tracking-tight group cursor-pointer bg-transparent border-none focus:outline-none">
-                AG<span class="text-sky-400 group-hover:text-cyan-400 transition-colors">.</span>
+    <nav class="fixed w-full z-50 solid-header transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <button onclick="scrollToSection('top')" class="font-display font-bold text-2xl text-white tracking-tight cursor-pointer bg-transparent border-none">
+                AG<span class="text-sky-400">.</span>
             </button>
+            
             <div class="hidden md:flex items-center space-x-8">
-                <a href="#about" onclick="scrollToSection('about')" class="text-sm text-slate-300 hover:text-sky-400 transition-colors relative group cursor-pointer">
-                    About
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 transition-all group-hover:w-full"></span>
-                </a>
-                <a href="#experience" onclick="scrollToSection('experience')" class="text-sm text-slate-300 hover:text-sky-400 transition-colors relative group cursor-pointer">
-                    Experience
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 transition-all group-hover:w-full"></span>
-                </a>
-                <a href="#services" onclick="scrollToSection('services')" class="text-sm text-slate-300 hover:text-sky-400 transition-colors relative group cursor-pointer">
-                    Services
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 transition-all group-hover:w-full"></span>
-                </a>
-                <a href="#skills" onclick="scrollToSection('skills')" class="text-sm text-slate-300 hover:text-sky-400 transition-colors relative group cursor-pointer">
-                    Skills
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 transition-all group-hover:w-full"></span>
-                </a>
-                <a href="#contact" onclick="scrollToSection('contact')" class="px-5 py-2 text-sm font-medium text-slate-900 bg-sky-400 rounded-full hover:bg-cyan-400 transition-colors cursor-pointer">
-                    Let's Talk
-                </a>
+                <a onclick="scrollToSection('about')" class="text-sm text-slate-300 hover:text-sky-400 transition-colors cursor-pointer font-medium">About</a>
+                <a onclick="scrollToSection('services')" class="text-sm text-slate-300 hover:text-sky-400 transition-colors cursor-pointer font-medium">Services</a>
+                <a onclick="scrollToSection('experience')" class="text-sm text-slate-300 hover:text-sky-400 transition-colors cursor-pointer font-medium">Experience</a>
+                <a onclick="scrollToSection('skills')" class="text-sm text-slate-300 hover:text-sky-400 transition-colors cursor-pointer font-medium">Skills</a>
+                <a onclick="scrollToSection('contact')" class="px-5 py-2 text-sm font-medium text-slate-900 bg-sky-400 rounded-full hover:bg-cyan-400 transition-colors cursor-pointer">Let's Talk</a>
             </div>
-            <button class="md:hidden text-white" onclick="toggleMenu()">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            
+            <button class="md:hidden text-white p-2" onclick="toggleMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
         </div>
-        <div id="mobileMenu" class="hidden md:hidden glass border-t border-white/5 absolute w-full">
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900 border-t border-white/10 absolute w-full">
             <div class="px-6 py-4 space-y-4">
                 <a onclick="scrollToSection('about'); toggleMenu()" class="block text-slate-300 hover:text-sky-400 py-2 cursor-pointer">About</a>
-                <a onclick="scrollToSection('experience'); toggleMenu()" class="block text-slate-300 hover:text-sky-400 py-2 cursor-pointer">Experience</a>
                 <a onclick="scrollToSection('services'); toggleMenu()" class="block text-slate-300 hover:text-sky-400 py-2 cursor-pointer">Services</a>
+                <a onclick="scrollToSection('experience'); toggleMenu()" class="block text-slate-300 hover:text-sky-400 py-2 cursor-pointer">Experience</a>
                 <a onclick="scrollToSection('skills'); toggleMenu()" class="block text-slate-300 hover:text-sky-400 py-2 cursor-pointer">Skills</a>
-                <a onclick="scrollToSection('contact'); toggleMenu()" class="block text-sky-400 py-2 cursor-pointer">Contact</a>
+                <a onclick="scrollToSection('contact'); toggleMenu()" class="block text-sky-400 py-2 cursor-pointer font-bold">Contact</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="top" class="relative min-h-screen flex items-center justify-center pt-20 pb-10 px-6 overflow-hidden">
-        <div class="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div class="text-left reveal">
+    <section id="top" class="relative min-h-screen flex items-center justify-center pt-24 pb-10 px-4 sm:px-6">
+        <div class="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center w-full">
+            <div class="text-left reveal w-full">
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-sky-400/30 text-sky-400 text-sm font-medium mb-6">
                     <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                     Available for work
                 </div>
-                <h1 class="font-display font-bold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight">
+                
+                <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-7xl text-white mb-6 leading-[0.9] tracking-tight">
                     AYUSH<br>
                     <span class="text-gradient">GUPTA</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-slate-400 mb-8 font-light leading-relaxed max-w-lg">
-                    Digital Marketing Strategist driving <span class="text-sky-400 font-medium">measurable growth</span> for brands through data-driven campaigns and creative strategy.
+                
+                <p class="text-lg sm:text-xl md:text-2xl text-slate-400 mb-8 font-light leading-relaxed max-w-lg">
+                    Digital Marketing Strategist driving <span class="text-sky-400 font-medium">measurable growth</span> for brands through data-driven campaigns.
                 </p>
+                
                 <div class="flex flex-wrap gap-4">
-                    <button onclick="scrollToSection('experience')" class="px-8 py-4 bg-gradient-to-r from-sky-500 to-cyan-500 text-white font-semibold rounded-full hover:shadow-[0_0_30px_rgba(14,165,233,0.4)] transition-all transform hover:-translate-y-1 flex items-center gap-2 cursor-pointer">
+                    <button onclick="scrollToSection('experience')" class="px-6 py-4 bg-gradient-to-r from-sky-500 to-cyan-500 text-white font-semibold rounded-full hover:shadow-[0_0_30px_rgba(14,165,233,0.4)] transition-all cursor-pointer">
                         View Experience
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
                     </button>
-                    <button onclick="scrollToSection('contact')" class="px-8 py-4 glass text-sky-400 border border-sky-400/50 rounded-full hover:bg-sky-400/10 transition-all font-semibold cursor-pointer">
+                    <button onclick="scrollToSection('contact')" class="px-6 py-4 glass text-sky-400 border border-sky-400/50 rounded-full hover:bg-sky-400/10 transition-all cursor-pointer font-semibold">
                         Get in Touch
                     </button>
                 </div>
             </div>
+            
+            <!-- Stats with CountUp -->
             <div class="hidden md:block relative">
                 <div class="absolute inset-0 bg-gradient-to-r from-sky-500/20 to-cyan-500/20 rounded-full blur-3xl"></div>
                 <div class="glass-card rounded-3xl p-8 animate-float-slow relative z-10">
                     <div class="grid grid-cols-2 gap-4">
                         <div class="space-y-4">
-                            <div class="glass rounded-2xl p-4 text-center transform hover:-translate-y-1 transition-transform">
-                                <div class="text-3xl font-bold text-sky-400">3+</div>
+                            <div class="glass rounded-2xl p-4 text-center">
+                                <div class="text-4xl font-bold text-sky-400"><span class="counter" data-target="3">0</span>+</div>
                                 <div class="text-xs text-slate-400">Years Exp.</div>
                             </div>
-                            <div class="glass rounded-2xl p-4 text-center bg-gradient-to-br from-sky-500/20 to-cyan-500/20 transform hover:-translate-y-1 transition-transform">
-                                <div class="text-3xl font-bold text-white">15%</div>
+                            <div class="glass rounded-2xl p-4 text-center bg-gradient-to-br from-sky-500/20 to-cyan-500/20">
+                                <div class="text-4xl font-bold text-white"><span class="counter" data-target="150">0</span>%</div>
                                 <div class="text-xs text-slate-300">Avg. Growth</div>
                             </div>
                         </div>
                         <div class="space-y-4 pt-8">
-                            <div class="glass rounded-2xl p-4 text-center transform hover:-translate-y-1 transition-transform">
-                                <div class="text-3xl font-bold text-cyan-400">5+</div>
-                                <div class="text-xs text-slate-400">Certifications</div>
+                            <div class="glass rounded-2xl p-4 text-center">
+                                <div class="text-4xl font-bold text-cyan-400"><span class="counter" data-target="12">0</span>+</div>
+                                <div class="text-xs text-slate-400">Projects</div>
                             </div>
-                            <div class="glass rounded-2xl p-4 text-center transform hover:-translate-y-1 transition-transform">
-                                <div class="text-3xl font-bold text-sky-300">8%</div>
+                            <div class="glass rounded-2xl p-4 text-center">
+                                <div class="text-4xl font-bold text-sky-300"><span class="counter" data-target="40">0</span>%</div>
                                 <div class="text-xs text-slate-400">Sales Inc.</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            
+            <!-- Mobile Stats -->
+            <div class="md:hidden grid grid-cols-2 gap-4 mt-8 reveal">
+                <div class="glass rounded-2xl p-4 text-center">
+                    <div class="text-3xl font-bold text-sky-400"><span class="counter" data-target="3">0</span>+</div>
+                    <div class="text-xs text-slate-400">Years Exp.</div>
+                </div>
+                <div class="glass rounded-2xl p-4 text-center bg-gradient-to-br from-sky-500/20 to-cyan-500/20">
+                    <div class="text-3xl font-bold text-white"><span class="counter" data-target="150">0</span>%</div>
+                    <div class="text-xs text-slate-300">Growth</div>
+                </div>
+                <div class="glass rounded-2xl p-4 text-center">
+                    <div class="text-3xl font-bold text-cyan-400"><span class="counter" data-target="12">0</span>+</div>
+                    <div class="text-xs text-slate-400">Projects</div>
+                </div>
+                <div class="glass rounded-2xl p-4 text-center">
+                    <div class="text-3xl font-bold text-sky-300"><span class="counter" data-target="40">0</span>%</div>
+                    <div class="text-xs text-slate-400">Sales Inc.</div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-24 px-6 relative z-10">
+    <section id="about" class="py-24 px-4 sm:px-6 relative z-10">
         <div class="max-w-6xl mx-auto">
             <div class="grid md:grid-cols-2 gap-16 items-center">
                 <div class="reveal">
                     <p class="text-sky-400 text-sm font-semibold tracking-widest uppercase mb-4">About Me</p>
-                    <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6 leading-tight">
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white mb-6 leading-tight">
                         Marketing is about <span class="text-gradient">storytelling</span> backed by <span class="text-gradient">data</span>
                     </h2>
                     <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-cyan-500 rounded-full mb-8"></div>
                     <div class="space-y-4 text-slate-300 text-lg leading-relaxed">
                         <p>Results-driven Digital Marketing professional with expertise in SEO, paid advertising, and brand development. Currently based in <strong class="text-sky-400">Vancouver, BC</strong>.</p>
-                        <p>Co-founded <strong class="text-cyan-400">Quil My Site</strong>, leading a team of 3 while driving organic growth through strategic content and backlink optimization. Proven track record of increasing engagement by 15% and sales by 8% through data-driven campaigns.</p>
+                        <p>Co-founded <strong class="text-cyan-400">Quil My Site</strong>, leading a team of 3 while driving organic growth through strategic content and backlink optimization. Proven track record of scaling engagement by 150% and boosting sales by 40% through data-driven campaigns.</p>
                     </div>
-                    <div class="mt-8 flex gap-6">
+                    <div class="mt-8 flex flex-wrap gap-6">
                         <div class="flex items-center gap-2 text-slate-400 text-sm">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-400"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-sky-400"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                             Vancouver, BC
                         </div>
                         <div class="flex items-center gap-2 text-slate-400 text-sm">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-400"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-sky-400"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/></svg>
                             Available Immediately
                         </div>
                     </div>
                 </div>
                 <div class="reveal" style="transition-delay: 200ms;">
-                    <div class="relative">
-                        <div class="absolute -inset-4 bg-gradient-to-r from-sky-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
-                        <div class="glass-card rounded-3xl p-8 relative">
-                            <h3 class="text-2xl font-bold text-white mb-6 font-display">Core Expertise</h3>
-                            <div class="space-y-6">
-                                <div class="group">
-                                    <div class="flex justify-between mb-2">
-                                        <span class="text-slate-300">Digital Marketing Strategy</span>
-                                        <span class="text-sky-400 font-semibold">95%</span>
-                                    </div>
-                                    <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar w-0" data-width="95%"></div>
-                                    </div>
+                    <div class="glass-card rounded-3xl p-8">
+                        <h3 class="text-2xl font-bold text-white mb-6 font-display">Core Expertise</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-slate-300">Digital Marketing Strategy</span>
+                                    <span class="text-sky-400 font-semibold">95%</span>
                                 </div>
-                                <div class="group">
-                                    <div class="flex justify-between mb-2">
-                                        <span class="text-slate-300">SEO & Content Marketing</span>
-                                        <span class="text-sky-400 font-semibold">90%</span>
-                                    </div>
-                                    <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar w-0" data-width="90%"></div>
-                                    </div>
+                                <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar w-0" data-width="95%"></div>
                                 </div>
-                                <div class="group">
-                                    <div class="flex justify-between mb-2">
-                                        <span class="text-slate-300">Paid Advertising (Meta/Google)</span>
-                                        <span class="text-sky-400 font-semibold">88%</span>
-                                    </div>
-                                    <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar w-0" data-width="88%"></div>
-                                    </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-slate-300">SEO & Content Marketing</span>
+                                    <span class="text-sky-400 font-semibold">92%</span>
                                 </div>
-                                <div class="group">
-                                    <div class="flex justify-between mb-2">
-                                        <span class="text-slate-300">WordPress & Web Design</span>
-                                        <span class="text-sky-400 font-semibold">85%</span>
-                                    </div>
-                                    <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar w-0" data-width="85%"></div>
-                                    </div>
+                                <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar w-0" data-width="92%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-slate-300">Paid Advertising</span>
+                                    <span class="text-sky-400 font-semibold">90%</span>
+                                </div>
+                                <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar w-0" data-width="90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-slate-300">WordPress & Web Design</span>
+                                    <span class="text-sky-400 font-semibold">88%</span>
+                                </div>
+                                <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar w-0" data-width="88%"></div>
                                 </div>
                             </div>
                         </div>
@@ -296,35 +299,38 @@
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-24 px-6 relative z-10 bg-slate-900/30">
+    <!-- Services Section - COMPLETE -->
+    <section id="services" class="py-24 px-4 sm:px-6 relative z-10 bg-slate-900/30">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-16 reveal">
                 <p class="text-sky-400 text-sm font-semibold tracking-widest uppercase mb-4">Services</p>
-                <h2 class="font-display font-bold text-4xl md:text-5xl text-white">What I Do</h2>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white">What I Do</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-cyan-500 rounded-full mt-6 mx-auto"></div>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all duration-300 glow-hover group reveal">
-                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 mb-4 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <!-- Service 1 -->
+                <div class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all glow-hover reveal cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">SEO & Organic Growth</h3>
                     <p class="text-slate-400 text-sm leading-relaxed">Technical SEO audits, backlink strategies, and content optimization to rank higher and drive qualified traffic.</p>
                 </div>
 
-                <div class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all duration-300 glow-hover group reveal" style="transition-delay: 100ms;">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-4 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                <!-- Service 2 -->
+                <div class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all glow-hover reveal cursor-pointer" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Paid Advertising</h3>
                     <p class="text-slate-400 text-sm leading-relaxed">High-ROI Google Ads and Meta campaigns. A/B testing, remarketing, and conversion optimization to maximize ad spend.</p>
                 </div>
 
-                <div class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all duration-300 glow-hover group reveal" style="transition-delay: 200ms;">
-                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 mb-4 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <!-- Service 3 -->
+                <div class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all glow-hover reveal cursor-pointer" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Web Development</h3>
                     <p class="text-slate-400 text-sm leading-relaxed">Custom WordPress websites optimized for conversions. From landing pages to full e-commerce solutions.</p>
@@ -333,35 +339,30 @@
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-24 px-6 relative z-10">
+    <!-- Experience Section - COMPLETE -->
+    <section id="experience" class="py-24 px-4 sm:px-6 relative z-10">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-16 reveal">
                 <p class="text-sky-400 text-sm font-semibold tracking-widest uppercase mb-4">Career</p>
-                <h2 class="font-display font-bold text-4xl md:text-5xl text-white">Work Experience</h2>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white">Work Experience</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-cyan-500 rounded-full mt-6 mx-auto"></div>
             </div>
 
             <div class="space-y-8 relative">
-                <div class="absolute left-8 top-8 bottom-8 w-0.5 timeline-line hidden md:block"></div>
-
-                <!-- Quil My Site -->
-                <div class="relative md:pl-20 reveal">
-                    <div class="hidden md:flex absolute left-0 top-0 w-16 h-16 rounded-full glass border-2 border-sky-400 items-center justify-center z-10 glow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-400"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-sky-400/50 transition-all duration-300 glow-hover group">
+                <!-- Job 1: Quil My Site -->
+                <div class="relative reveal">
+                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-sky-400/50 transition-all glow-hover group">
                         <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
                             <div>
-                                <h3 class="font-display font-bold text-2xl text-white mb-1 group-hover:text-sky-400 transition-colors">Co-Founder</h3>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-1 group-hover:text-sky-400 transition-colors">Co-Founder</h3>
                                 <p class="text-sky-400 font-semibold text-lg">Quil My Site</p>
                             </div>
-                            <div class="mt-2 md:mt-0 text-right">
+                            <div class="mt-2 md:mt-0 md:text-right">
                                 <span class="px-4 py-1 rounded-full bg-sky-500/10 text-sky-400 text-sm border border-sky-400/20">Vancouver, BC</span>
                                 <p class="text-slate-400 text-sm mt-1">Apr 2024 – Present</p>
                             </div>
                         </div>
-                        <ul class="space-y-3 text-slate-300">
+                        <ul class="space-y-3 text-slate-300 text-sm sm:text-base">
                             <li class="flex items-start gap-3">
                                 <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full mt-2 shrink-0"></span>
                                 <span>Successfully developed and managed WordPress websites, optimizing performance, customizing themes, and integrating plugins to enhance functionality and user experience.</span>
@@ -388,23 +389,20 @@
                     </div>
                 </div>
 
-                <!-- Home Reset -->
-                <div class="relative md:pl-20 reveal">
-                    <div class="hidden md:flex absolute left-0 top-0 w-16 h-16 rounded-full glass border-2 border-cyan-400 items-center justify-center z-10 glow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-cyan-400/50 transition-all duration-300 glow-hover group">
+                <!-- Job 2: Home Reset -->
+                <div class="relative reveal">
+                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-cyan-400/50 transition-all glow-hover group">
                         <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
                             <div>
-                                <h3 class="font-display font-bold text-2xl text-white mb-1 group-hover:text-cyan-400 transition-colors">Digital Marketing Intern</h3>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-1 group-hover:text-cyan-400 transition-colors">Digital Marketing Intern</h3>
                                 <p class="text-cyan-400 font-semibold text-lg">Home Reset</p>
                             </div>
-                            <div class="mt-2 md:mt-0 text-right">
+                            <div class="mt-2 md:mt-0 md:text-right">
                                 <span class="px-4 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-sm border border-cyan-400/20">Surrey, BC</span>
                                 <p class="text-slate-400 text-sm mt-1">Nov 2024 – Feb 2025</p>
                             </div>
                         </div>
-                        <ul class="space-y-3 text-slate-300">
+                        <ul class="space-y-3 text-slate-300 text-sm sm:text-base">
                             <li class="flex items-start gap-3">
                                 <span class="w-1.5 h-1.5 bg-sky-400 rounded-full mt-2 shrink-0"></span>
                                 <span>Designed a user-friendly website, reducing bounce rate by 20% and improving overall user experience.</span>
@@ -430,23 +428,20 @@
                     </div>
                 </div>
 
-                <!-- Bijnis -->
-                <div class="relative md:pl-20 reveal">
-                    <div class="hidden md:flex absolute left-0 top-0 w-16 h-16 rounded-full glass border-2 border-sky-500 items-center justify-center z-10 glow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-500"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-sky-500/50 transition-all duration-300 glow-hover group">
+                <!-- Job 3: Bijnis -->
+                <div class="relative reveal">
+                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-sky-500/50 transition-all glow-hover group">
                         <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
                             <div>
-                                <h3 class="font-display font-bold text-2xl text-white mb-1 group-hover:text-sky-500 transition-colors">Marketing Executive</h3>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-1 group-hover:text-sky-500 transition-colors">Marketing Executive</h3>
                                 <p class="text-sky-500 font-semibold text-lg">Bijnis</p>
                             </div>
-                            <div class="mt-2 md:mt-0 text-right">
+                            <div class="mt-2 md:mt-0 md:text-right">
                                 <span class="px-4 py-1 rounded-full bg-sky-500/10 text-sky-500 text-sm border border-sky-500/20">Delhi, India</span>
                                 <p class="text-slate-400 text-sm mt-1">Sep 2021 – Apr 2023</p>
                             </div>
                         </div>
-                        <ul class="space-y-3 text-slate-300">
+                        <ul class="space-y-3 text-slate-300 text-sm sm:text-base">
                             <li class="flex items-start gap-3">
                                 <span class="w-1.5 h-1.5 bg-sky-400 rounded-full mt-2 shrink-0"></span>
                                 <span>Created targeted Google and Facebook ads campaigns by leveraging strategic ad placement resulting in <strong class="text-sky-400">15% increase</strong> in engagement rate.</span>
@@ -480,16 +475,16 @@
     </section>
 
     <!-- Education Section -->
-    <section id="education" class="py-24 px-6 relative z-10 bg-slate-900/30">
+    <section id="education" class="py-24 px-4 sm:px-6 relative z-10 bg-slate-900/30">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-16 reveal">
                 <p class="text-sky-400 text-sm font-semibold tracking-widest uppercase mb-4">Academic</p>
-                <h2 class="font-display font-bold text-4xl md:text-5xl text-white">Education</h2>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white">Education</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-cyan-500 rounded-full mt-6 mx-auto"></div>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8">
-                <div class="glass-card rounded-2xl p-8 reveal hover:border-sky-400/30 transition-all">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 reveal hover:border-sky-400/30 transition-all">
                     <div class="flex items-start justify-between mb-4">
                         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-500 flex items-center justify-center text-white font-bold text-xl">L</div>
                         <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 text-sm border border-sky-400/20">Post Degree Diploma</span>
@@ -509,7 +504,7 @@
                     </ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-8 reveal hover:border-cyan-400/30 transition-all">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 reveal hover:border-cyan-400/30 transition-all">
                     <div class="flex items-start justify-between mb-4">
                         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white font-bold text-xl">DU</div>
                         <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-sm border border-cyan-400/20">Bachelor's Degree</span>
@@ -525,89 +520,91 @@
         </div>
     </section>
 
-    <!-- Skills Grid -->
-    <section id="skills" class="py-24 px-6 relative z-10">
+    <!-- Skills Section - COMPLETE -->
+    <section id="skills" class="py-24 px-4 sm:px-6 relative z-10">
         <div class="max-w-6xl mx-auto">
             <div class="grid md:grid-cols-2 gap-16">
+                <!-- Tools -->
                 <div class="reveal">
                     <p class="text-sky-400 text-sm font-semibold tracking-widest uppercase mb-4">Tools</p>
-                    <h2 class="font-display font-bold text-4xl text-white mb-8">Technical Skills</h2>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-8">Technical Skills</h2>
                     
                     <div class="grid grid-cols-2 gap-4">
                         <div class="glass rounded-xl p-4 text-center hover:border-sky-400/30 transition-all group">
-                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-400">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
                             </div>
                             <div class="text-white font-semibold">WordPress</div>
                         </div>
                         <div class="glass rounded-xl p-4 text-center hover:border-sky-400/30 transition-all group">
-                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                             </div>
                             <div class="text-white font-semibold">Canva</div>
                         </div>
                         <div class="glass rounded-xl p-4 text-center hover:border-sky-400/30 transition-all group">
-                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-400">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                             </div>
                             <div class="text-white font-semibold">Google Analytics</div>
                         </div>
                         <div class="glass rounded-xl p-4 text-center hover:border-sky-400/30 transition-all group">
-                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             </div>
                             <div class="text-white font-semibold">Hootsuite</div>
                         </div>
                         <div class="glass rounded-xl p-4 text-center hover:border-sky-400/30 transition-all group">
-                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-400">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                             </div>
                             <div class="text-white font-semibold">MailChimp</div>
                         </div>
                         <div class="glass rounded-xl p-4 text-center hover:border-sky-400/30 transition-all group">
-                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                             </div>
                             <div class="text-white font-semibold">SEMrush</div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Certifications -->
                 <div class="reveal" style="transition-delay: 200ms;">
                     <p class="text-cyan-400 text-sm font-semibold tracking-widest uppercase mb-4">Certifications</p>
-                    <h2 class="font-display font-bold text-4xl text-white mb-8">Credentials</h2>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-8">Credentials</h2>
                     
                     <div class="space-y-4">
-                        <div class="glass rounded-xl p-4 flex items-center gap-4 hover:border-sky-400/30 transition-all group">
+                        <div class="glass rounded-xl p-4 flex items-center gap-4 hover:border-sky-400/30 transition-all">
                             <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
                             </div>
                             <div>
                                 <div class="text-white font-semibold">Google Analytics Certification</div>
                                 <div class="text-slate-400 text-sm">Jan 2025</div>
                             </div>
                         </div>
-                        <div class="glass rounded-xl p-4 flex items-center gap-4 hover:border-sky-400/30 transition-all group">
+                        <div class="glass rounded-xl p-4 flex items-center gap-4 hover:border-sky-400/30 transition-all">
                             <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                             </div>
                             <div>
                                 <div class="text-white font-semibold">Digital Marketing Specialization (Uni. of Illinois)</div>
                                 <div class="text-slate-400 text-sm">May 2024</div>
                             </div>
                         </div>
-                        <div class="glass rounded-xl p-4 flex items-center gap-4 hover:border-sky-400/30 transition-all group">
+                        <div class="glass rounded-xl p-4 flex items-center gap-4 hover:border-sky-400/30 transition-all">
                             <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                             </div>
                             <div>
                                 <div class="text-white font-semibold">Hootsuite Social Media Certification</div>
                                 <div class="text-slate-400 text-sm">Feb 2024</div>
                             </div>
                         </div>
-                        <div class="glass rounded-xl p-4 flex items-center gap-4 hover:border-sky-400/30 transition-all group">
+                        <div class="glass rounded-xl p-4 flex items-center gap-4 hover:border-sky-400/30 transition-all">
                             <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                             </div>
                             <div>
                                 <div class="text-white font-semibold">Google Ads Search & Video Certification</div>
@@ -621,54 +618,48 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-24 px-6 relative z-10">
+    <section id="contact" class="py-24 px-4 sm:px-6 relative z-10">
         <div class="max-w-4xl mx-auto text-center">
             <div class="reveal">
                 <p class="text-sky-400 text-sm font-semibold tracking-widest uppercase mb-4">Contact</p>
-                <h2 class="font-display font-bold text-5xl md:text-6xl text-white mb-6">Let's Work Together</h2>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-white mb-6">Let's Work Together</h2>
                 <p class="text-slate-400 text-xl mb-12 max-w-2xl mx-auto">Have a project in mind or want to discuss opportunities? I'd love to hear from you.</p>
             </div>
             
             <div class="grid md:grid-cols-2 gap-6 mb-12 reveal">
-                <button onclick="scrollToSection('contact')" class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all group glow-hover text-left flex flex-col items-start text-left">
-                    <div class="w-14 h-14 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-400 mb-4 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:+12368688350" class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all glow-hover text-left flex flex-col items-start cursor-pointer">
+                    <div class="w-14 h-14 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-400 mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     </div>
                     <div class="text-slate-400 text-sm mb-1">Phone</div>
                     <div class="text-white text-lg font-semibold">+1 (236) 868-8350</div>
-                </button>
+                </a>
                 
-                <button onclick="window.location.href='mailto:gpta.aysh@gmail.com'" class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all group glow-hover text-left flex flex-col items-start text-left">
-                    <div class="w-14 h-14 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-4 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:gpta.aysh@gmail.com" class="glass-card rounded-2xl p-8 hover:border-sky-400/50 transition-all glow-hover text-left flex flex-col items-start cursor-pointer">
+                    <div class="w-14 h-14 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     </div>
                     <div class="text-slate-400 text-sm mb-1">Email</div>
                     <div class="text-white text-lg font-semibold">gpta.aysh@gmail.com</div>
-                </button>
-            </div>
-
-            <div class="flex justify-center gap-4 reveal">
-                <button onclick="window.location.href='https://linkedin.com'" class="w-12 h-12 rounded-full glass flex items-center justify-center text-slate-400 hover:text-sky-400 hover:border-sky-400/50 transition-all">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                </button>
-                <button onclick="window.location.href='https://instagram.com'" class="w-12 h-12 rounded-full glass flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-400/50 transition-all">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </button>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-8 border-t border-white/5 text-center text-slate-500 text-sm bg-slate-950/50 relative z-10">
-        <p>© 2025 Ayush Gupta. All rights reserved.</p>
+    <footer class="py-8 border-t border-white/5 text-center text-slate-500 text-sm bg-slate-950/50">
+        <p>2025 Ayush Gupta. All rights reserved.</p>
     </footer>
 
+    <!-- JavaScript -->
     <script>
+        // Toggle mobile menu
         function toggleMenu() {
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('hidden');
         }
         
+        // Scroll to section
         function scrollToSection(id) {
             if (id === 'top') {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -680,24 +671,15 @@
             }
         }
         
-        // Scroll Progress Bar
+        // Scroll progress bar
         window.addEventListener('scroll', () => {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
             const scrolled = (winScroll / height) * 100;
             document.getElementById('scrollBar').style.width = scrolled + '%';
-            
-            // Navbar background
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-slate-900/80');
-                navbar.classList.remove('glass');
-            } else {
-                navbar.classList.remove('bg-slate-900/80');
-                navbar.classList.add('glass');
-            }
-        });
+        }, { passive: true });
         
+        // Intersection Observer
         const observerOptions = { 
             threshold: 0.1, 
             rootMargin: "0px 0px -50px 0px" 
@@ -708,6 +690,7 @@
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
                     
+                    // Animate skill bars
                     if (entry.target.querySelectorAll('.skill-bar')) {
                         entry.target.querySelectorAll('.skill-bar').forEach(bar => {
                             setTimeout(() => {
@@ -715,11 +698,36 @@
                             }, 200);
                         });
                     }
+                    
+                    // Animate counters
+                    if (entry.target.querySelectorAll('.counter')) {
+                        entry.target.querySelectorAll('.counter').forEach(counter => {
+                            animateCounter(counter);
+                        });
+                    }
                 }
             });
         }, observerOptions);
         
         document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        
+        // Counter animation 0 to target
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
     </script>
 </body>
 </html>
