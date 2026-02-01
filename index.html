@@ -36,6 +36,8 @@
             color: #F8FAFC; 
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
         
         .glass {
@@ -43,6 +45,8 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateZ(0);
+            will-change: transform;
         }
         
         .glass-card {
@@ -51,6 +55,8 @@
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(56, 189, 248, 0.2);
             box-shadow: 0 8px 32px 0 rgba(2, 132, 199, 0.15);
+            transform: translateZ(0);
+            will-change: transform;
         }
         
         .text-gradient {
@@ -62,27 +68,43 @@
         
         .glow { box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
         
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+        .glow-hover {
+            transition: all 0.3s ease;
         }
         
-        .animate-float-slow { animation: float 6s ease-in-out infinite; }
+        .glow-hover:hover {
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateZ(0); }
+            50% { transform: translateY(-10px) translateZ(0); }
+        }
+        
+        .animate-float-slow { 
+            animation: float 6s ease-in-out infinite;
+            will-change: transform;
+            transform: translateZ(0);
+        }
         
         .reveal {
             opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transform: translateY(40px) translateZ(0);
+            transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+            will-change: opacity, transform;
         }
         
         .reveal.active {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) translateZ(0);
         }
         
         .skill-bar {
             width: 0;
             transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateZ(0);
         }
 
         .scroll-indicator {
@@ -93,16 +115,42 @@
             background: linear-gradient(90deg, #38BDF8, #06B6D4);
             z-index: 100;
             width: 0%;
+            will-change: width;
+            transform: translateZ(0);
         }
         
         .solid-header {
             background: rgba(15, 23, 42, 0.98);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            transform: translateZ(0);
+        }
+        
+        /* Performance optimizations */
+        section {
+            contain: layout paint;
+        }
+        
+        .bg-blur-blob {
+            will-change: transform, opacity;
+            transform: translateZ(0);
+            contain: strict;
         }
         
         @media (max-width: 768px) {
             h1 { font-size: 3rem !important; }
+        }
+        
+        /* Reduce motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .animate-float-slow {
+                animation: none;
+            }
         }
     </style>
 </head>
@@ -113,8 +161,8 @@
 
     <!-- Background -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-sky-500/30 rounded-full blur-[80px] animate-pulse"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-400/20 rounded-full blur-[70px] animate-pulse" style="animation-delay: 2s;"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-sky-500/30 rounded-full blur-[60px] animate-pulse bg-blur-blob"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-400/20 rounded-full blur-[50px] animate-pulse bg-blur-blob" style="animation-delay: 2s;"></div>
     </div>
 
     <!-- Navigation -->
@@ -177,7 +225,7 @@
             </div>
             
             <!-- Stats with CountUp -->
-            <div class="hidden md:block relative">
+            <div class="hidden md:block relative reveal">
                 <div class="absolute inset-0 bg-gradient-to-r from-sky-500/20 to-cyan-500/20 rounded-full blur-3xl"></div>
                 <div class="glass-card rounded-3xl p-8 animate-float-slow relative z-10">
                     <div class="grid grid-cols-2 gap-4">
@@ -671,28 +719,36 @@
             }
         }
         
-        // Scroll progress bar
+        // Scroll progress bar (throttled)
+        let ticking = false;
         window.addEventListener('scroll', () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            document.getElementById('scrollBar').style.width = scrolled + '%';
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = (winScroll / height) * 100;
+                    document.getElementById('scrollBar').style.width = scrolled + '%';
+                    ticking = false;
+                });
+                ticking = true;
+            }
         }, { passive: true });
         
-        // Intersection Observer
+        // Intersection Observer with immediate check for visible elements
         const observerOptions = { 
             threshold: 0.1, 
             rootMargin: "0px 0px -50px 0px" 
         };
         
-        const observer = new IntersectionObserver((entries) => {
+        const observerCallback = (entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
                     
                     // Animate skill bars
-                    if (entry.target.querySelectorAll('.skill-bar')) {
-                        entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+                    const skillBars = entry.target.querySelectorAll('.skill-bar');
+                    if (skillBars.length) {
+                        skillBars.forEach(bar => {
                             setTimeout(() => {
                                 bar.style.width = bar.getAttribute('data-width');
                             }, 200);
@@ -700,15 +756,22 @@
                     }
                     
                     // Animate counters
-                    if (entry.target.querySelectorAll('.counter')) {
-                        entry.target.querySelectorAll('.counter').forEach(counter => {
-                            animateCounter(counter);
+                    const counters = entry.target.querySelectorAll('.counter');
+                    if (counters.length) {
+                        counters.forEach(counter => {
+                            if (!counter.classList.contains('counted')) {
+                                counter.classList.add('counted');
+                                animateCounter(counter);
+                            }
                         });
                     }
                 }
             });
-        }, observerOptions);
+        };
         
+        const observer = new IntersectionObserver(observerCallback, observerOptions);
+        
+        // Observe all reveal elements
         document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
         
         // Counter animation 0 to target
@@ -728,6 +791,32 @@
                 }
             }, 16);
         }
+        
+        // Check for already visible elements on load (for hero section)
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('active');
+                    
+                    // Trigger animations
+                    const skillBars = el.querySelectorAll('.skill-bar');
+                    skillBars.forEach(bar => {
+                        setTimeout(() => {
+                            bar.style.width = bar.getAttribute('data-width');
+                        }, 200);
+                    });
+                    
+                    const counters = el.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        if (!counter.classList.contains('counted')) {
+                            counter.classList.add('counted');
+                            animateCounter(counter);
+                        }
+                    });
+                }
+            });
+        });
     </script>
 </body>
 </html>
